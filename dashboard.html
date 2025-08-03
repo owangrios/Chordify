@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Chordify</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('jimi-hendrix.jpg');">
+    <!-- Header for Logged In Users -->
+    <header class="header">
+      <a href="dashboard.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      
+      <!-- Mobile Navigation Toggle -->
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <!-- Navigation Menu -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="dashboard.html" class="nav-button active" id="nav-dashboard">Dashboard</a>
+        <a href="browse.html" class="nav-button" id="nav-browse">Browse</a>
+        <a href="songs.html" class="nav-button" id="nav-songs">Songs</a>
+        <a href="lessons.html" class="nav-button" id="nav-lessons">Lessons</a>
+        <a href="chord-chart.html" class="nav-button" id="nav-chords">Chords</a>
+        <a href="playlist.html" class="nav-button" id="nav-playlist">My Playlist</a>
+        <div class="user-menu">
+          <div class="user-avatar" id="user-avatar" onclick="toggleUserMenu()">
+            <i class="fas fa-user"></i>
+            <span id="username"></span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="user-dropdown" id="userDropdown" style="display: none;">
+            <a href="profile.html"><i class="fas fa-user-edit"></i> Profile</a>
+            <a href="admin/admin.html" id="admin-link" style="display: none;"><i class="fas fa-cog"></i> Admin Panel</a>
+            <a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <div class="welcome-content">
+          <h1>Welcome back, <span id="user-display-name"></span></h1>
+          <p>Ready to continue your musical journey?</p>
+          <div class="quick-stats">
+            <div class="stat-item">
+              <i class="fas fa-music"></i>
+              <div>
+                <span class="stat-number" id="songs-learned">0</span>
+                <span class="stat-label">Songs Learned</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <span class="stat-number" id="practice-time">0h</span>
+                <span class="stat-label">Practice Time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Continue Learning -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h2><i class="fas fa-play-circle"></i> Continue Learning</h2>
+          </div>
+          <div class="card-content">
+            <div class="current-lesson" id="current-lesson">
+              <div class="lesson-thumbnail">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <div class="lesson-info">
+                <h3 id="lesson-title">Loading...</h3>
+                <p id="lesson-details">Loading...</p>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="lesson-progress-fill" style="width: 0%"></div>
+                </div>
+                <span class="progress-text" id="lesson-progress-text">0% Complete</span>
+              </div>
+              <button class="btn-continue" id="continue-btn" onclick="continueLesson()">
+                <i class="fas fa-play"></i> Continue
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Songs -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h2><i class="fas fa-history"></i> Recently Played</h2>
+            <a href="songs.html" class="view-all">View All</a>
+          </div>
+          <div class="card-content">
+            <div class="recent-songs" id="recent-songs">
+              <div class="loading">Loading recent songs...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Practice Goals -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h2><i class="fas fa-target"></i> Today's Goals</h2>
+          </div>
+          <div class="card-content">
+            <div class="goals-list">
+              <div class="goal-item" id="goal-practice">
+                <i class="fas fa-circle" id="goal-practice-icon"></i>
+                <span>Practice for 30 minutes</span>
+                <div class="goal-progress" id="goal-practice-progress">0/30 min</div>
+              </div>
+              <div class="goal-item" id="goal-chords">
+                <i class="fas fa-circle" id="goal-chords-icon"></i>
+                <span>Learn 2 new chords</span>
+                <div class="goal-progress" id="goal-chords-progress">0/2 chords</div>
+              </div>
+              <div class="goal-item" id="goal-lesson">
+                <i class="fas fa-circle" id="goal-lesson-icon"></i>
+                <span>Complete a lesson</span>
+                <div class="goal-progress" id="goal-lesson-progress">0/1 lesson</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Favorite Playlist -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h2><i class="fas fa-heart"></i> My Favorites</h2>
+            <a href="playlist.html" class="view-all">View Playlist</a>
+          </div>
+          <div class="card-content">
+            <div class="favorite-songs" id="favorite-songs">
+              <div class="loading">Loading favorites...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+          </div>
+          <div class="card-content">
+            <div class="quick-actions">
+              <button class="action-btn" onclick="startPracticeSession()">
+                <i class="fas fa-play"></i>
+                <span>Start Practice</span>
+              </button>
+              <button class="action-btn" onclick="window.location.href='songs.html'">
+                <i class="fas fa-search"></i>
+                <span>Find Songs</span>
+              </button>
+              <button class="action-btn" onclick="window.location.href='chord-chart.html'">
+                <i class="fas fa-table"></i>
+                <span>Chord Chart</span>
+              </button>
+              <button class="action-btn" onclick="openMetronome()">
+                <i class="fas fa-clock"></i>
+                <span>Metronome</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Highlight active nav based on current page
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set username and display name from localStorage
+      const user = JSON.parse(localStorage.getItem('chordify-user') || '{}');
+      document.querySelectorAll("#username").forEach(el => { el.textContent = user.username || ""; });
+      document.querySelectorAll("#user-display-name").forEach(el => { el.textContent = user.name || user.firstName || user.username || ""; });
+
+      // Admin link is hidden for all users
+      const adminLink = document.getElementById('admin-link');
+      if (adminLink) {
+        adminLink.style.display = 'none';
+      }
+
+      // Nav highlighting logic
+      const navMap = {
+        "dashboard.html": "nav-dashboard",
+        "browse.html": "nav-browse",
+        "songs.html": "nav-songs",
+        "lessons.html": "nav-lessons",
+        "chord-chart.html": "nav-chords",
+        "playlist.html": "nav-playlist"
+      };
+      const path = window.location.pathname.split('/').pop();
+      Object.values(navMap).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("active");
+      });
+      if (navMap[path]) {
+        const activeEl = document.getElementById(navMap[path]);
+        if (activeEl) activeEl.classList.add("active");
+      }
+
+      // Redirect to login if not logged in
+      if (!localStorage.getItem('chordify-logged-in') || !localStorage.getItem('chordify-user')) {
+        window.location.href = 'login.html';
+      }
+    });
+
+    // User menu toggle for logout dropdown
+    function toggleUserMenu() {
+      const dropdown = document.getElementById('userDropdown');
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const userMenu = document.querySelector('.user-menu');
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown && !userMenu.contains(event.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    // Logout function
+    function logout() {
+      // Show confirmation section instead of popup/modal
+      showLogoutConfirm();
+    }
+
+    // Show logout confirmation as a fixed section (not a popup)
+    function showLogoutConfirm() {
+      // Remove existing confirm if present
+      const existing = document.getElementById('logout-confirm-section');
+      if (existing) existing.remove();
+
+      // Create confirmation section
+      const confirmSection = document.createElement('div');
+      confirmSection.id = 'logout-confirm-section';
+      confirmSection.style.position = 'fixed';
+      confirmSection.style.bottom = '0';
+      confirmSection.style.left = '0';
+      confirmSection.style.width = '100vw';
+      confirmSection.style.background = '#fff';
+      confirmSection.style.color = '#222';
+      confirmSection.style.boxShadow = '0 -2px 16px rgba(0,0,0,0.15)';
+      confirmSection.style.padding = '2rem 0';
+      confirmSection.style.zIndex = 9999;
+      confirmSection.style.textAlign = 'center';
+
+      confirmSection.innerHTML = `
+        <h2 style="margin-bottom: 1.5rem;">Are you sure you want to log out?</h2>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+          <button id="logout-yes" style="
+            background: #d2bf55;
+            color: #000;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+          ">Yes</button>
+          <button id="logout-no" style="
+            background: #eee;
+            color: #222;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+          ">No</button>
+        </div>
+      `;
+      document.body.appendChild(confirmSection);
+
+      document.getElementById('logout-yes').onclick = function() {
+        localStorage.removeItem('chordify-logged-in');
+        localStorage.removeItem('chordify-user');
+        localStorage.removeItem('chordify-user-data');
+        localStorage.removeItem('chordify-playlist');
+        window.location.href = 'browse.html';
+      };
+      document.getElementById('logout-no').onclick = function() {
+        document.getElementById('logout-confirm-section').remove();
+        // Remain on dashboard
+      };
+    }
+
+    // Attach logout to dropdown link
+    document.addEventListener('DOMContentLoaded', function() {
+      // ...existing code...
+      const logoutLink = document.getElementById('logout-link');
+      if (logoutLink) {
+        logoutLink.onclick = function(e) {
+          e.preventDefault();
+          logout();
+        };
+      }
+    });
+
+    // Update dashboard data in real-time
+    async function updateDashboardData() {
+      try {
+        await Promise.all([
+          loadUserStats(),
+          loadDailyGoals(),
+          updatePracticeTime()
+        ]);
+      } catch (error) {
+        console.error('Error updating dashboard:', error);
+      }
+    }
+
+    // Load user statistics
+    async function loadUserStats() {
+      try {
+        // Try to get stats from localStorage (synced by lessons.html)
+        let stats = JSON.parse(localStorage.getItem('chordify-user-stats') || '{"practice_minutes":0,"lessons_completed":0}');
+        document.getElementById('practice-time').textContent = `${Math.round((stats.practice_minutes || 0)/60)}h`;
+        document.getElementById('goal-lesson-progress').textContent = `${stats.lessons_completed || 0}/1 lesson`;
+
+        // Optionally, fetch from API if available
+        // const response = await fetch(`${API_BASE_URL}user_stats.php`);
+        // const data = await response.json();
+        // if (data.success) {
+        //   document.getElementById('songs-learned').textContent = data.stats.songs_learned || 0;
+        //   document.getElementById('practice-time').textContent = `${data.stats.practice_hours || 0}h`;
+        //   document.getElementById('user-display-name').textContent = data.stats.first_name || 'User';
+        // }
+      } catch (error) {
+        console.error('Error loading user stats:', error);
+      }
+    }
+
+    // Show current lesson in dashboard (from lessons progress)
+    function showCurrentLesson() {
+      // Get completed lessons and lessons data from localStorage
+      const completed = JSON.parse(localStorage.getItem('chordify-completed-lessons') || '[]');
+      const lessons = [
+        { id: 1, title: "Basic Chords", duration: "15 min", difficulty: "Beginner" },
+        { id: 2, title: "Strumming Patterns", duration: "20 min", difficulty: "Beginner" },
+        { id: 3, title: "First Song", duration: "25 min", difficulty: "Beginner" },
+        { id: 4, title: "Chord Transitions", duration: "30 min", difficulty: "Beginner" }
+      ];
+      // Find the next lesson not completed
+      let nextLesson = lessons.find(lesson => !completed.includes(lesson.id));
+      if (!nextLesson) {
+        // All lessons completed
+        document.getElementById('lesson-title').textContent = 'All lessons completed!';
+        document.getElementById('lesson-details').textContent = '';
+        document.getElementById('lesson-progress-fill').style.width = '100%';
+        document.getElementById('lesson-progress-text').textContent = '100% Complete';
+        document.getElementById('continue-btn').innerHTML = '<i class="fas fa-check"></i> Done';
+        document.getElementById('continue-btn').disabled = true;
+      } else {
+        // Show next lesson info
+        document.getElementById('lesson-title').textContent = nextLesson.title;
+        document.getElementById('lesson-details').textContent = `${nextLesson.difficulty} • ${nextLesson.duration}`;
+        // Progress calculation
+        const progress = Math.round((completed.length / lessons.length) * 100);
+        document.getElementById('lesson-progress-fill').style.width = `${progress}%`;
+        document.getElementById('lesson-progress-text').textContent = `${progress}% Complete`;
+        document.getElementById('continue-btn').innerHTML = '<i class="fas fa-play"></i> Continue';
+        document.getElementById('continue-btn').disabled = false;
+        document.getElementById('continue-btn').onclick = function() {
+          window.location.href = 'lessons.html';
+        };
+      }
+    }
+
+    // Load current lesson
+    async function loadCurrentLesson() {
+      try {
+        const response = await fetch(`${API_BASE_URL}current_lesson.php`);
+        const data = await response.json();
+        
+        if (data.success && data.lesson) {
+          const lesson = data.lesson;
+          document.getElementById('lesson-title').textContent = lesson.title;
+          document.getElementById('lesson-details').textContent = `${lesson.difficulty} • ${lesson.duration} minutes`;
+          document.getElementById('lesson-progress-fill').style.width = `${lesson.progress}%`;
+          document.getElementById('lesson-progress-text').textContent = `${lesson.progress}% Complete`;
+          
+          const continueBtn = document.getElementById('continue-btn');
+          continueBtn.onclick = () => continueLesson(lesson.id);
+        } else {
+          // No current lesson
+          document.getElementById('lesson-title').textContent = 'No active lesson';
+          document.getElementById('lesson-details').textContent = 'Start a new lesson to continue learning';
+          document.getElementById('continue-btn').innerHTML = '<i class="fas fa-plus"></i> Start Learning';
+        }
+      } catch (error) {
+        console.error('Error loading current lesson:', error);
+      }
+    }
+
+    // Load recent songs
+    async function loadRecentSongs() {
+      try {
+        const response = await fetch(`${API_BASE_URL}recent_songs.php`);
+        const data = await response.json();
+        
+        const container = document.getElementById('recent-songs');
+        
+        if (data.success && data.songs.length > 0) {
+          container.innerHTML = data.songs.map(song => `
+            <div class="song-item" onclick="playSong(${song.id})">
+              <div class="song-thumbnail">
+                <i class="fas fa-music"></i>
+              </div>
+              <div class="song-info">
+                <h4>${song.title}</h4>
+                <p>${song.artist}</p>
+                <span class="song-time">${formatTimeAgo(song.last_played)}</span>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          container.innerHTML = '<div class="no-data">No recent songs</div>';
+        }
+      } catch (error) {
+        console.error('Error loading recent songs:', error);
+        document.getElementById('recent-songs').innerHTML = '<div class="error">Failed to load recent songs</div>';
+      }
+    }
+
+    // Load favorite songs
+    async function loadFavoriteSongs() {
+      try {
+        const response = await fetch(`${API_BASE_URL}favorite_songs.php`);
+        const data = await response.json();
+        
+        const container = document.getElementById('favorite-songs');
+        
+        if (data.success && data.songs.length > 0) {
+          container.innerHTML = data.songs.map(song => `
+            <div class="song-item" onclick="playSong(${song.id})">
+              <div class="song-thumbnail">
+                <i class="fas fa-heart"></i>
+              </div>
+              <div class="song-info">
+                <h4>${song.title}</h4>
+                <p>${song.artist}</p>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          container.innerHTML = '<div class="no-data">No favorite songs</div>';
+        }
+      } catch (error) {
+        console.error('Error loading favorite songs:', error);
+        document.getElementById('favorite-songs').innerHTML = '<div class="error">Failed to load favorites</div>';
+      }
+    }
+
+    // Load daily goals
+    async function loadDailyGoals() {
+      try {
+        const response = await fetch(`${API_BASE_URL}daily_goals.php`);
+        const data = await response.json();
+        
+        if (data.success) {
+          const goals = data.goals;
+          
+          // Update practice goal
+          updateGoalProgress('practice', goals.practice_minutes, 30, 'min');
+          
+          // Update chords goal
+          updateGoalProgress('chords', goals.chords_learned, 2, 'chords');
+          
+          // Update lesson goal
+          updateGoalProgress('lesson', goals.lessons_completed, 1, 'lesson');
+        }
+      } catch (error) {
+        console.error('Error loading daily goals:', error);
+      }
+    }
+
+    // Update goal progress
+    function updateGoalProgress(goalType, current, target, unit) {
+      const progressElement = document.getElementById(`goal-${goalType}-progress`);
+      const iconElement = document.getElementById(`goal-${goalType}-icon`);
+      
+      progressElement.textContent = `${current}/${target} ${unit}`;
+      
+      if (current >= target) {
+        iconElement.className = 'fas fa-check-circle';
+        iconElement.style.color = '#4CAF50';
+      } else {
+        iconElement.className = 'fas fa-circle';
+        iconElement.style.color = '#ccc';
+      }
+    }
+
+    // Update practice time in real-time
+    let updateTimer;
+    function updatePracticeTime() {
+      // This would track actual practice time
+      // For now, we'll just refresh the stats
+      loadUserStats();
+    }
+
+    // Utility functions
+    function formatTimeAgo(timestamp) {
+      const now = new Date();
+      const time = new Date(timestamp);
+      const diffInSeconds = Math.floor((now - time) / 1000);
+      
+      if (diffInSeconds < 60) return 'Just now';
+      if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} min ago`;
+      if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+      return `${Math.floor(diffInSeconds / 86400)} days ago`;
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { 
+        month: 'short', 
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function showErrorMessage(message) {
+      // You can implement a toast notification here
+      console.error(message);
+    }
+
+    // Action functions
+    function continueLesson(lessonId) {
+      if (lessonId) {
+        window.location.href = `lesson.html?id=${lessonId}`;
+      } else {
+        window.location.href = 'lessons.html';
+      }
+    }
+
+    function playSong(songId) {
+      window.location.href = `song.html?id=${songId}`;
+    }
+
+    function startPracticeSession() {
+      // Start practice timer and redirect
+      fetch(`${API_BASE_URL}start_practice.php`, { method: 'POST' });
+      window.location.href = 'practice.html';
+    }
+
+    function openMetronome() {
+      window.open('metronome.html', 'metronome', 'width=400,height=600');
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const userMenu = document.querySelector('.user-menu');
+      const dropdown = document.getElementById('userDropdown');
+      
+      if (!userMenu.contains(event.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    // Clean up timer when page unloads
+    window.addEventListener('beforeunload', function() {
+      if (updateTimer) {
+        clearInterval(updateTimer);
+      }
+    });
+
+    // Initial dashboard load
+    document.addEventListener('DOMContentLoaded', function() {
+      // ...existing code...
+      loadUserStats();
+      showCurrentLesson();
+      // ...existing code...
+    });
+
+    // Listen for lesson progress sync from lessons.html
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'chordify-dashboard-sync' || e.key === 'chordify-user-stats' || e.key === 'chordify-completed-lessons') {
+        loadUserStats();
+        showCurrentLesson();
+      }
+    });
+
+    // Mobile Navigation Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+      const navMenu = document.getElementById('nav-menu');
+      
+      if (mobileNavToggle && navMenu) {
+        mobileNavToggle.addEventListener('click', function() {
+          navMenu.classList.toggle('show');
+          
+          // Change icon based on menu state
+          const icon = mobileNavToggle.querySelector('i');
+          if (navMenu.classList.contains('show')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+          } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+          if (!mobileNavToggle.contains(event.target) && !navMenu.contains(event.target)) {
+            navMenu.classList.remove('show');
+            const icon = mobileNavToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+        
+        // Close menu when window is resized to desktop
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            navMenu.classList.remove('show');
+            const icon = mobileNavToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

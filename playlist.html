@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Playlist - Chordify</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('jimi-hendrix.jpg');">
+    <!-- Header -->
+    <header class="header">
+      <a href="index.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-button">Dashboard</a>
+        <a href="songs.html" class="nav-button">Songs</a>
+        <a href="lessons.html" class="nav-button">Lessons</a>
+        <a href="chord-chart.html" class="nav-button">Chords</a>
+        <a href="playlist.html" class="nav-button active">My Playlist</a>
+        <div class="user-menu">
+          <div class="user-avatar" onclick="toggleUserMenu()">
+            <i class="fas fa-user"></i>
+            <span id="username"></span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="index.html" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Playlist Content -->
+    <div class="content-container">
+      <div class="content-header">
+        <h1>My Favorite Songs</h1>
+        <p id="playlist-count">0 songs in your playlist</p>
+        <div class="playlist-actions">
+          <button class="cta-button" onclick="window.location.href='songs.html'">
+            <i class="fas fa-plus"></i> Add Songs
+          </button>
+          <button class="cta-button secondary" onclick="clearPlaylist()" id="clear-playlist-btn" style="display: none;">
+            <i class="fas fa-trash"></i> Clear Playlist
+          </button>
+        </div>
+      </div>
+
+      <div id="playlist-container" class="playlist-container">
+        <div class="empty-playlist" id="empty-playlist-message">
+          <i class="fas fa-music empty-icon"></i>
+          <h3>Your playlist is empty</h3>
+          <p>Add songs from the Songs page to build your collection</p>
+          <a href="songs.html" class="cta-button">Browse Songs</a>
+        </div>
+        <div class="songs-grid" id="playlist-songs-grid" style="display: none;">
+          <!-- Will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = JSON.parse(localStorage.getItem('chordify-user') || '{}');
+      document.getElementById('username').textContent = user.username || '';
+    });
+  </script>
+</body>
+</html>

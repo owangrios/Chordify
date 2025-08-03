@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse - Chordify</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('bonding.jpg');">
+    <!-- Header for Browsing Users -->
+    <header class="header">
+      <a href="browse.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      <nav class="nav-menu">
+        <a href="browse.html" class="nav-button" id="nav-browse">Browse</a>
+        <a href="browse-songs.html" class="nav-button" id="nav-browse-songs">Songs</a>
+        <a href="browse-lessons.html" class="nav-button" id="nav-browse-lessons">Lessons</a>
+        <a href="browse-chords.html" class="nav-button" id="nav-browse-chords">Chords</a>
+        <a href="browse-playlist.html" class="nav-button" id="nav-browse-playlist">Playlist</a>
+        <a href="about.html" class="nav-button" id="nav-browse-about">About</a>
+        <div class="auth-buttons">
+          <a href="login.html" class="nav-button login-btn">Login</a>
+          <a href="signup.html" class="nav-button signup-btn">Sign Up</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Browse Content -->
+    <div class="browse-container">
+      <!-- Hero Section -->
+      <div class="browse-hero">
+        <div class="hero-content">
+          <h1>Discover Your Musical Journey</h1>
+          <p>Learn guitar with thousands of songs, interactive lessons, and comprehensive chord charts</p>
+          <div class="hero-actions">
+            <a href="signup.html" class="cta-button primary">Start Learning Free</a>
+            <a href="browse-songs.html" class="cta-button secondary">Browse Songs</a>
+          </div>
+          <div class="hero-features">
+            <div class="feature-highlight">
+              <i class="fas fa-music"></i>
+              <span>5,000+ Songs</span>
+            </div>
+            <div class="feature-highlight">
+              <i class="fas fa-graduation-cap"></i>
+              <span>Expert Lessons</span>
+            </div>
+            <div class="feature-highlight">
+              <i class="fas fa-chart-line"></i>
+              <span>Track Progress</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Content -->
+      <div class="featured-section">
+        <h2>Featured Content</h2>
+        <div class="featured-grid">
+          <!-- Popular Songs -->
+          <div class="featured-card">
+            <div class="card-icon">
+              <i class="fas fa-fire"></i>
+            </div>
+            <h3>Trending Songs</h3>
+            <p>Most popular Filipino songs this week</p>
+            <div class="preview-list">
+              <div class="preview-item">
+                <span class="song-title">Bulong</span>
+                <span class="artist">December Avenue</span>
+              </div>
+              <div class="preview-item">
+                <span class="song-title">Binibini</span>
+                <span class="artist">Zack Tabudlo</span>
+              </div>
+              <div class="preview-item">
+                <span class="song-title">Demonyo</span>
+                <span class="artist">Juan Karlos</span>
+              </div>
+            </div>
+            <a href="browse-songs.html" class="card-action">View All Songs</a>
+          </div>
+
+          <!-- Beginner Lessons -->
+          <div class="featured-card">
+            <div class="card-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <h3>Start Here</h3>
+            <p>Perfect lessons for absolute beginners</p>
+            <div class="preview-list">
+              <div class="preview-item">
+                <span class="lesson-title">Basic Chords</span>
+                <span class="duration">15 min</span>
+              </div>
+              <div class="preview-item">
+                <span class="lesson-title">Strumming Patterns</span>
+                <span class="duration">20 min</span>
+              </div>
+              <div class="preview-item">
+                <span class="lesson-title">First Song</span>
+                <span class="duration">25 min</span>
+              </div>
+            </div>
+            <a href="browse-lessons.html" class="card-action">Start Learning</a>
+          </div>
+
+          <!-- Chord Reference -->
+          <div class="featured-card">
+            <div class="card-icon">
+              <i class="fas fa-table"></i>
+            </div>
+            <h3>Chord Reference</h3>
+            <p>Complete guitar chord library with audio</p> 
+            <div class="chord-preview">
+              <div class="chord-sample" onclick="playChord('G')">
+                <span class="chord-name">G</span>
+                <i class="fas fa-volume-up"></i>
+              </div>
+              <div class="chord-sample" onclick="playChord('C')">
+                <span class="chord-name">C</span>
+                <i class="fas fa-volume-up"></i>
+              </div>
+              <div class="chord-sample" onclick="playChord('D')">
+                <span class="chord-name">D</span>
+                <i class="fas fa-volume-up"></i>
+              </div>
+            </div>
+            <br><br><br><br> <a href="chord-chart.html" class="card-action">View Chord Chart</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose Chordify -->
+      <div class="benefits-section">
+        <h2>Why Choose Chordify?</h2>
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3>Smart Learning</h3>
+            <p>AI-powered lessons adapt to your skill level and learning pace</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-headphones"></i>
+            </div>
+            <h3>Audio Playback</h3>
+            <p>Hear how chords and songs should sound with built-in audio</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Learn Anywhere</h3>
+            <p>Practice on any device, anytime, anywhere</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Community</h3>
+            <p>Join thousands of guitarists on their musical journey</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to Action -->
+      <div class="cta-section">
+        <div class="cta-content">
+          <h2>Ready to Start Playing?</h2>
+          <p>Join thousands of guitarists who've learned with Chordify</p>
+          <div class="cta-buttons">
+            <a href="signup.html" class="cta-button primary large">Create Free Account</a>
+            <a href="login.html" class="cta-button secondary large">Already have an account?</a>
+          </div>
+          <div class="signup-benefits">
+            <div class="benefit">
+              <i class="fas fa-check"></i>
+              <span>Free forever</span>
+            </div>
+            <div class="benefit">
+              <i class="fas fa-check"></i>
+              <span>No credit card required</span>
+            </div>
+            <div class="benefit">
+              <i class="fas fa-check"></i>
+              <span>Instant access</span>
+              <script>
+        // Scroll effect for header elements
+        const headerElements = document.querySelectorAll('.featured-section, .benefits-section h2, .cta-section h2');
+        headerElements.forEach(element => {
+            element.classList.add('scroll-move');
+            element.addEventListener('mouseover', () => {
+                element.style.transform = 'scale(1.05)';
+            });
+            element.addEventListener('mouseout', () => {
+                element.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded JavaScript -->
+
+  <script>
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('.header');
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+</script>
+        // Hover effects
+        element.addEventListener('mouseover', () => {
+            element.style.transform = 'scale(1.05)';
+        });
+        element.addEventListener('mouseout', () => {
+            element.style.transform = 'scale(1)';
+            
+        });
+    });
+});
+
+    // Function to play chord audio
+    function playChord(chord) {
+        const audio = new Audio(`audio/${chord}.mp3`);
+        audio.play();
+    }
+    // Smooth scroll for anchor links
+    const scrollLinks = document.querySelectorAll('a[href^="#"]');
+    scrollLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Nav highlighting for browse pages
+      const navMap = {
+        "browse.html": "nav-browse",
+        "browse-songs.html": "nav-browse-songs",
+        "browse-lessons.html": "nav-browse-lessons",
+        "chord-chart.html": "nav-browse-chords",
+        "about.html": "nav-browse-about"
+      };
+      const path = window.location.pathname.split('/').pop();
+      Object.values(navMap).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("active");
+      });
+      if (navMap[path]) {
+        const activeEl = document.getElementById(navMap[path]);
+        if (activeEl) activeEl.classList.add("active");
+      }
+      // No interception or forced redirect: nav links work as normal.
+      // Browse nav stays in browse mode.
+    });
+  </script>
+</body>
+</html>

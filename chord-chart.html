@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chord Chart - Chordify</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('jimi-hendrix.jpg');">
+    <header class="header">
+      <a id="logo-link" href="index.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      <nav class="nav-menu" id="main-nav">
+        <!-- Navigation will be injected by JS -->
+      </nav>
+    </header>
+    <div class="content-container">
+      <div class="content-header">
+        <h1>Guitar Chord Chart</h1>
+        <p>Complete reference for all guitar chords and fingerings</p>
+        
+        <!-- How to Read Chord Charts -->
+        <div class="chord-instructions">
+          <h2>How to Read Chord Charts</h2>
+          <div class="instruction-grid">
+            <div class="instruction-item">
+              <h3><i class="fas fa-hand-paper"></i> Finger Numbers</h3>
+              <div class="finger-guide">
+                <div class="finger-item">
+                  <span class="finger-number">1</span>
+                  <span class="finger-name">Index Finger</span>
+                </div>
+                <div class="finger-item">
+                  <span class="finger-number">2</span>
+                  <span class="finger-name">Middle Finger</span>
+                </div>
+                <div class="finger-item">
+                  <span class="finger-number">3</span>
+                  <span class="finger-name">Ring Finger</span>
+                </div>
+                <div class="finger-item">
+                  <span class="finger-number">4</span>
+                  <span class="finger-name">Pinky Finger</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="instruction-item">
+              <h3><i class="fas fa-guitar"></i> String Names</h3>
+              <div class="string-guide">
+                <div class="string-item">
+                  <span class="string-number">1st</span>
+                  <span class="string-name">E (High E)</span>
+                  <span class="string-note">Thinnest string</span>
+                </div>
+                <div class="string-item">
+                  <span class="string-number">2nd</span>
+                  <span class="string-name">B</span>
+                </div>
+                <div class="string-item">
+                  <span class="string-number">3rd</span>
+                  <span class="string-name">G</span>
+                </div>
+                <div class="string-item">
+                  <span class="string-number">4th</span>
+                  <span class="string-name">D</span>
+                </div>
+                <div class="string-item">
+                  <span class="string-number">5th</span>
+                  <span class="string-name">A</span>
+                </div>
+                <div class="string-item">
+                  <span class="string-number">6th</span>
+                  <span class="string-name">E (Low E)</span>
+                  <span class="string-note">Thickest string</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="instruction-item">
+              <h3><i class="fas fa-info-circle"></i> Symbols</h3>
+              <div class="symbol-guide">
+                <div class="symbol-item">
+                  <span class="symbol-circle">1</span>
+                  <span class="symbol-meaning">Index finger position</span>
+                </div>
+                <div class="symbol-item">
+                  <span class="symbol-circle">2</span>
+                  <span class="symbol-meaning">Middle finger position</span>
+                </div>
+                <div class="symbol-item">
+                  <span class="symbol-circle">3</span>
+                  <span class="symbol-meaning">Ring finger position</span>
+                </div>
+                <div class="symbol-item">
+                  <span class="symbol-circle">4</span>
+                  <span class="symbol-meaning">Pinky finger position</span>
+                </div>
+                <div class="symbol-item">
+                  <span class="symbol">○</span>
+                  <span class="symbol-meaning">Play open string</span>
+                </div>
+                <div class="symbol-item">
+                  <span class="symbol">×</span>
+                  <span class="symbol-meaning">Don't play this string</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chord-categories">
+        <div class="chord-section">
+          <h2>Basic Open Chords</h2>
+          <div class="chords-grid">
+            <!-- G Major -->
+            <div class="chord-item" onclick="playChord('G', event)">
+              <div class="chord-name">G Major</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="open">○</span>
+                  <span class="muted">×</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-4">4</div>
+                  </div>
+                  <div class="fret"></div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+            <!-- C Major -->
+            <div class="chord-item" onclick="playChord('C', event)">
+              <div class="chord-name">C Major</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="muted">×</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-1">1</div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret"></div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+            <!-- D Major -->
+            <div class="chord-item" onclick="playChord('D', event)">
+              <div class="chord-name">D Major</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="muted">×</span>
+                  <span class="muted">×</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-1">1</div>
+                    <div class="string"></div>
+                    <div class="string finger-3">3</div>
+                    <div class="string finger-2">2</div>
+                  </div>
+                  <div class="fret"></div>
+                  <div class="fret"></div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+            <!-- E Minor -->
+            <div class="chord-item" onclick="playChord('Em', event)">
+              <div class="chord-name">E Minor</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret"></div>
+                  <div class="fret"></div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+            <!-- A Minor -->
+            <div class="chord-item" onclick="playChord('Am', event)">
+              <div class="chord-name">A Minor</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="muted">×</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-1">1</div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret"></div>
+                  <div class="fret"></div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+            <!-- E Major -->
+            <div class="chord-item" onclick="playChord('E', event)">
+              <div class="chord-name">E Major</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-1">1</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret"></div>
+                  <div class="fret"></div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+            <!-- D Minor -->
+            <div class="chord-item" onclick="playChord('Dm', event)">
+              <div class="chord-name">D Minor</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="muted">×</span>
+                  <span class="muted">×</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-1">1</div>
+                    <div class="string"></div>
+                    <div class="string finger-3">3</div>
+                    <div class="string finger-2">2</div>
+                  </div>
+                  <div class="fret"></div>
+                  <div class="fret"></div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+            <!-- A Major -->
+            <div class="chord-item" onclick="playChord('A', event)">
+              <div class="chord-name">A Major</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="muted">×</span>
+                  <span class="muted">×</span>
+                  <span class="muted">×</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-1">1</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret"></div>
+                  <div class="fret"></div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+            <!-- B7 -->
+            <div class="chord-item" onclick="playChord('B7', event)">
+              <div class="chord-name">B7</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="muted">×</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="muted">×</span>
+                  <span class="muted">×</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret"></div>
+                  <div class="fret"></div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chord-section">
+          <h2>Barre Chords</h2>
+          <div class="chord-tips">
+            <h3><i class="fas fa-lightbulb"></i> Barre Chord Tips</h3>
+            <ul>
+              <li>Use your index finger to press down all strings across one fret</li>
+              <li>Keep your thumb behind the neck for support</li>
+              <li>Apply firm, even pressure across all strings</li>
+              <li>Practice the barre finger position before adding other fingers</li>
+            </ul>
+          </div>
+          
+          <div class="chords-grid">
+            <!-- F Major Barre -->
+            <div class="chord-item" onclick="playChord('F')">
+              <div class="chord-name">F Major</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret barre">
+                    <div class="string finger-1">1</div>
+                    <div class="string finger-1">1</div>
+                    <div class="string finger-1">1</div>
+                    <div class="string finger-1">1</div>
+                    <div class="string finger-1">1</div>
+                    <div class="string finger-1">1</div>
+                    <div class="barre-line"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string finger-4">4</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+
+            <!-- B Minor Barre -->
+            <div class="chord-item" onclick="playChord('Bm')">
+              <div class="chord-name">B Minor</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="muted">×</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret barre">
+                    <div class="string"></div>
+                    <div class="string finger-1">1</div>
+                    <div class="string finger-1">1</div>
+                    <div class="string finger-1">1</div>
+                    <div class="string finger-1">1</div>
+                    <div class="string finger-1">1</div>
+                    <div class="barre-line partial"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string finger-4">4</div>
+                    <div class="string"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chord-section">
+          <h2>Power Chords</h2>
+          <div class="chord-tips">
+            <h3><i class="fas fa-bolt"></i> Power Chord Tips</h3>
+            <ul>
+              <li>Use only 2-3 strings for a powerful, distorted sound</li>
+              <li>Great for rock and metal music</li>
+              <li>Can be moved up and down the neck to change keys</li>
+              <li>Mute unused strings with your palm or fingers</li>
+            </ul>
+          </div>
+          
+          <div class="chords-grid">
+            <!-- E5 Power Chord -->
+            <div class="chord-item" onclick="playChord('E5')">
+              <div class="chord-name">E5 Power</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="muted">×</span>
+                  <span class="muted">×</span>
+                  <span class="muted">×</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+
+            <!-- A5 Power Chord -->
+            <div class="chord-item" onclick="playChord('A5')">
+              <div class="chord-name">A5 Power</div>
+              <div class="chord-diagram">
+                <div class="string-labels">
+                  <span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span>
+                </div>
+                <div class="string-status">
+                  <span class="muted">×</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="open">○</span>
+                  <span class="muted">×</span>
+                  <span class="muted">×</span>
+                </div>
+                <div class="fretboard">
+                  <div class="fret-line nut"></div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string finger-2">2</div>
+                    <div class="string finger-3">3</div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                  <div class="fret">
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    // Dynamic nav for dashboard/browse mode
+    document.addEventListener('DOMContentLoaded', function() {
+      const isLoggedIn = localStorage.getItem('chordify-logged-in') === 'true' && localStorage.getItem('chordify-user');
+      const nav = document.getElementById('main-nav');
+      const logoLink = document.getElementById('logo-link');
+      if (isLoggedIn) {
+        // Dashboard nav
+        nav.innerHTML = `
+          <a href="dashboard.html" class="nav-button" id="nav-dashboard">Dashboard</a>
+          <a href="songs.html" class="nav-button" id="nav-songs">Songs</a>
+          <a href="lessons.html" class="nav-button" id="nav-lessons">Lessons</a>
+          <a href="chord-chart.html" class="nav-button" id="nav-chords">Chords</a>
+          <a href="playlist.html" class="nav-button" id="nav-playlist">My Playlist</a>
+          <div class="user-menu">
+            <div class="user-avatar" id="user-avatar" onclick="toggleUserMenu()">
+              <i class="fas fa-user"></i>
+              <span id="username"></span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="user-dropdown" id="userDropdown" style="display: none;">
+              <a href="login.html" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+        `;
+        logoLink.href = "dashboard.html";
+        // Set username
+        const user = JSON.parse(localStorage.getItem('chordify-user') || '{}');
+        setTimeout(() => {
+          document.querySelectorAll("#username").forEach(el => { el.textContent = user.username || ""; });
+        }, 0);
+        // Highlight nav
+        setTimeout(() => {
+          document.querySelectorAll('.nav-button').forEach(el => el.classList.remove('active'));
+          const active = document.getElementById('nav-chords');
+          if (active) active.classList.add('active');
+        }, 0);
+      } else {
+        // Browse nav
+        nav.innerHTML = `
+          <a href="browse.html" class="nav-button" id="nav-browse">Browse</a>
+          <a href="browse-songs.html" class="nav-button" id="nav-browse-songs">Songs</a>
+          <a href="browse-lessons.html" class="nav-button" id="nav-browse-lessons">Lessons</a>
+          <a href="chord-chart.html" class="nav-button" id="nav-browse-chords">Chords</a>
+          <a href="browse-playlist.html" class="nav-button" id="nav-browse-playlist">Playlist</a>
+          <a href="about.html" class="nav-button" id="nav-browse-about">About</a>
+          <div class="auth-buttons">
+            <a href="login.html" class="nav-button login-btn">Login</a>
+            <a href="signup.html" class="nav-button signup-btn">Sign Up</a>
+          </div>
+        `;
+        logoLink.href = "browse.html";
+        // Highlight nav
+        setTimeout(() => {
+          document.querySelectorAll('.nav-button').forEach(el => el.classList.remove('active'));
+          const active = document.getElementById('nav-browse-chords');
+          if (active) active.classList.add('active');
+        }, 0);
+      }
+    });
+
+    // User menu toggle for dashboard mode
+    function toggleUserMenu() {
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown) dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const userMenu = document.querySelector('.user-menu');
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown && userMenu && !userMenu.contains(event.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+    // Logout function for dashboard mode
+    function logout() {
+      localStorage.removeItem('chordify-logged-in');
+      localStorage.removeItem('chordify-user');
+      localStorage.removeItem('chordify-user-data');
+      localStorage.removeItem('chordify-playlist');
+      window.location.href = 'login.html';
+    }
+
+    // --- Chord sound playback ---
+    // Improved chord frequency mapping for more chords
+    const chordFrequencies = {
+      G:    [196, 247, 294, 392, 494, 588],
+      C:    [131, 165, 196, 262, 330, 392],
+      D:    [147, 185, 220, 294, 370, 440],
+      Em:   [82, 123, 165, 220, 247, 330],
+      Am:   [110, 131, 165, 220, 262, 330],
+      E:    [82, 110, 131, 165, 208, 247],
+      Dm:   [147, 220, 294, 349, 440, 587],
+      A:    [110, 138, 165, 220, 277, 330],
+      B7:   [123, 247, 311, 370, 494, 587],
+      F:    [87, 110, 131, 175, 220, 262],
+      Bm:   [123, 147, 185, 247, 294, 370],
+      E5:   [82, 110, 131],
+      A5:   [110, 147, 175]
+    };
+
+    let audioContext = null;
+
+    function playChord(chordName, event) {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const freqs = chordFrequencies[chordName];
+      if (!freqs) return;
+
+      // Visual feedback
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.add('chord-playing');
+        setTimeout(() => event.currentTarget.classList.remove('chord-playing'), 500);
+      }
+
+      const now = audioContext.currentTime;
+      freqs.forEach((freq, i) => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.12;
+        osc.connect(gain).connect(audioContext.destination);
+        osc.start(now + i * 0.01);
+        osc.stop(now + 0.6 + i * 0.01);
+        osc.onended = () => osc.disconnect();
+      });
+    }
+  </script>
+</body>
+</html>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                    <div class="string"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="play-indicator">
+                <i class="fas fa-volume-up"></i>
+                <span>Click to hear chord</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    // Dynamic nav for dashboard/browse mode
+    document.addEventListener('DOMContentLoaded', function() {
+      const isLoggedIn = localStorage.getItem('chordify-logged-in') === 'true' && localStorage.getItem('chordify-user');
+      const nav = document.getElementById('main-nav');
+      const logoLink = document.getElementById('logo-link');
+      if (isLoggedIn) {
+        // Dashboard nav
+        nav.innerHTML = `
+          <a href="dashboard.html" class="nav-button" id="nav-dashboard">Dashboard</a>
+          <a href="songs.html" class="nav-button" id="nav-songs">Songs</a>
+          <a href="lessons.html" class="nav-button" id="nav-lessons">Lessons</a>
+          <a href="chord-chart.html" class="nav-button" id="nav-chords">Chords</a>
+          <a href="playlist.html" class="nav-button" id="nav-playlist">My Playlist</a>
+          <div class="user-menu">
+            <div class="user-avatar" id="user-avatar" onclick="toggleUserMenu()">
+              <i class="fas fa-user"></i>
+              <span id="username"></span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="user-dropdown" id="userDropdown" style="display: none;">
+              <a href="login.html" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+        `;
+        logoLink.href = "dashboard.html";
+        // Set username
+        const user = JSON.parse(localStorage.getItem('chordify-user') || '{}');
+        setTimeout(() => {
+          document.querySelectorAll("#username").forEach(el => { el.textContent = user.username || ""; });
+        }, 0);
+        // Highlight nav
+        setTimeout(() => {
+          document.querySelectorAll('.nav-button').forEach(el => el.classList.remove('active'));
+          const active = document.getElementById('nav-chords');
+          if (active) active.classList.add('active');
+        }, 0);
+      } else {
+        // Browse nav
+        nav.innerHTML = `
+          <a href="browse.html" class="nav-button" id="nav-browse">Browse</a>
+          <a href="browse-songs.html" class="nav-button" id="nav-browse-songs">Songs</a>
+          <a href="browse-lessons.html" class="nav-button" id="nav-browse-lessons">Lessons</a>
+          <a href="chord-chart.html" class="nav-button" id="nav-browse-chords">Chords</a>
+          <a href="browse-playlist.html" class="nav-button" id="nav-browse-playlist">Playlist</a>
+          <a href="about.html" class="nav-button" id="nav-browse-about">About</a>
+          <div class="auth-buttons">
+            <a href="login.html" class="nav-button login-btn">Login</a>
+            <a href="signup.html" class="nav-button signup-btn">Sign Up</a>
+          </div>
+        `;
+        logoLink.href = "browse.html";
+        // Highlight nav
+        setTimeout(() => {
+          document.querySelectorAll('.nav-button').forEach(el => el.classList.remove('active'));
+          const active = document.getElementById('nav-browse-chords');
+          if (active) active.classList.add('active');
+        }, 0);
+      }
+    });
+
+    // User menu toggle for dashboard mode
+    function toggleUserMenu() {
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown) dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const userMenu = document.querySelector('.user-menu');
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown && userMenu && !userMenu.contains(event.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+    // Logout function for dashboard mode
+    function logout() {
+      localStorage.removeItem('chordify-logged-in');
+      localStorage.removeItem('chordify-user');
+      localStorage.removeItem('chordify-user-data');
+      localStorage.removeItem('chordify-playlist');
+      window.location.href = 'login.html';
+    }
+
+    // --- Chord sound playback ---
+    // Improved chord frequency mapping for more chords
+    const chordFrequencies = {
+      G:    [196, 247, 294, 392, 494, 588],
+      C:    [131, 165, 196, 262, 330, 392],
+      D:    [147, 185, 220, 294, 370, 440],
+      Em:   [82, 123, 165, 220, 247, 330],
+      Am:   [110, 131, 165, 220, 262, 330],
+      E:    [82, 110, 131, 165, 208, 247],
+      Dm:   [147, 220, 294, 349, 440, 587],
+      A:    [110, 138, 165, 220, 277, 330],
+      B7:   [123, 247, 311, 370, 494, 587],
+      F:    [87, 110, 131, 175, 220, 262],
+      Bm:   [123, 147, 185, 247, 294, 370],
+      E5:   [82, 110, 131],
+      A5:   [110, 147, 175]
+    };
+
+    let audioContext = null;
+
+    function playChord(chordName, event) {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const freqs = chordFrequencies[chordName];
+      if (!freqs) return;
+
+      // Visual feedback
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.add('chord-playing');
+        setTimeout(() => event.currentTarget.classList.remove('chord-playing'), 500);
+      }
+
+      const now = audioContext.currentTime;
+      freqs.forEach((freq, i) => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.12;
+        osc.connect(gain).connect(audioContext.destination);
+        osc.start(now + i * 0.01);
+        osc.stop(now + 0.6 + i * 0.01);
+        osc.onended = () => osc.disconnect();
+      });
+    }
+  </script>
+</body>
+</html>

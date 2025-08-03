@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Lessons - Chordify</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('bonding.jpg');">
+    <!-- Header for Browsing Users -->
+    <header class="header">
+      <a href="browse.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      <nav class="nav-menu">
+        <a href="browse.html" class="nav-button">Browse</a>
+        <a href="browse-songs.html" class="nav-button">Songs</a>
+        <a href="browse-lessons.html" class="nav-button active">Lessons</a>
+        <a href="chord-chart.html" class="nav-button">Chords</a>
+        <a href="about.html" class="nav-button">About</a>
+        <div class="auth-buttons">
+          <a href="login.html" class="nav-button login-btn">Login</a>
+          <a href="signup.html" class="nav-button signup-btn">Sign Up</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Browse Lessons Content -->
+    <div class="browse-lessons-container">
+      <!-- Hero Section -->
+      <div class="browse-hero-small">
+        <div class="hero-content">
+          <h1>Learn Guitar Step by Step</h1>
+          <p>Master guitar with our structured lessons from beginner to advanced</p>
+          <div class="skill-level-selector">
+            <button class="skill-btn active" onclick="selectSkillLevel('all')" data-level="all">
+              All Levels
+            </button>
+            <button class="skill-btn" onclick="selectSkillLevel('beginner')" data-level="beginner">
+              Beginner
+            </button>
+            <button class="skill-btn" onclick="selectSkillLevel('intermediate')" data-level="intermediate">
+              Intermediate
+            </button>
+            <button class="skill-btn" onclick="selectSkillLevel('advanced')" data-level="advanced">
+              Advanced
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning Path Section -->
+      <div class="learning-path-section">
+        <div class="content-container">
+          <h2>Recommended Learning Path</h2>
+          <div class="learning-path">
+            <div class="path-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h3>Basic Chords</h3>
+                <p>Learn your first 5 chords</p>
+                <span class="step-duration">15 min</span>
+              </div>
+              <div class="step-arrow">→</div>
+            </div>
+            <div class="path-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h3>Strumming Patterns</h3>
+                <p>Master rhythm and timing</p>
+                <span class="step-duration">20 min</span>
+              </div>
+              <div class="step-arrow">→</div>
+            </div>
+            <div class="path-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h3>First Song</h3>
+                <p>Play your first complete song</p>
+                <span class="step-duration">25 min</span>
+              </div>
+              <div class="step-arrow">→</div>
+            </div>
+            <div class="path-step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h3>Chord Transitions</h3>
+                <p>Smooth chord changes</p>
+                <span class="step-duration">30 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lessons Categories -->
+      <div class="content-container">
+        <div class="lessons-categories" id="lessons-categories">
+          <!-- Categories will be loaded dynamically -->
+        </div>
+
+        <!-- Call to Action -->
+        <div class="browse-cta">
+          <div class="cta-content">
+            <h3>Ready to start your guitar journey?</h3>
+            <p>Join thousands of students learning with our expert instructors</p>
+            <div class="cta-buttons">
+              <a href="signup.html" class="cta-button primary">Start Learning Free</a>
+              <a href="login.html" class="cta-button secondary">Login</a>
+            </div>
+            <div class="cta-features">
+              <div class="feature">
+                <i class="fas fa-check"></i>
+                <span>Progress tracking</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-check"></i>
+                <span>Personalized lessons</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-check"></i>
+                <span>Practice reminders</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lesson Preview Modal -->
+  <div id="lesson-preview-modal" class="lesson-preview-modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="preview-lesson-title">Lesson Title</h3>
+        <button class="close-modal" onclick="closeLessonPreview()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="lesson-preview-video">
+          <div class="video-thumbnail">
+            <img src="/placeholder.svg?height=200&width=300" alt="Lesson Preview">
+            <div class="play-overlay">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+        </div>
+        <div class="lesson-preview-info">
+          <div class="lesson-meta">
+            <span class="lesson-level" id="preview-lesson-level">Beginner</span>
+            <span class="lesson-duration" id="preview-lesson-duration">15 min</span>
+          </div>
+          <p id="preview-lesson-description">Lesson description will appear here...</p>
+          <div class="lesson-topics">
+            <h4>What you'll learn:</h4>
+            <ul id="preview-lesson-topics">
+              <!-- Topics will be populated -->
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <p class="signup-prompt">
+          <i class="fas fa-info-circle"></i>
+          Create an account to access full lessons and track your progress
+        </p>
+        <div class="modal-cta-buttons">
+          <a href="signup.html" class="btn-modal-signup">Start Learning</a>
+          <a href="login.html" class="btn-modal-login">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

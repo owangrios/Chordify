@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lessons - Chordify Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('jimi-hendrix.jpg');">
+    <header class="header">
+      <a href="dashboard.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-button" id="nav-dashboard">Dashboard</a>
+        <a href="songs.html" class="nav-button" id="nav-songs">Songs</a>
+        <a href="lessons.html" class="nav-button active" id="nav-lessons">Lessons</a>
+        <a href="chord-chart.html" class="nav-button" id="nav-chords">Chords</a>
+        <a href="playlist.html" class="nav-button" id="nav-playlist">My Playlist</a>
+        <div class="user-menu">
+          <div class="user-avatar" id="user-avatar" onclick="toggleUserMenu()">
+            <i class="fas fa-user"></i>
+            <span id="username"></span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="user-dropdown" id="userDropdown" style="display: none;">
+            <a href="index.html" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <div class="content-container">
+      <div class="content-header">
+        <h1>Guitar Lessons</h1>
+        <p>Advance your skills with structured lessons and track your progress</p>
+      </div>
+      <div class="lessons-categories" id="lessons-categories">
+        <!-- Lessons will be loaded dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    // Set nav active and username
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = JSON.parse(localStorage.getItem('chordify-user') || '{}');
+      document.querySelectorAll("#username").forEach(el => { el.textContent = user.username || ""; });
+      // Nav highlighting
+      document.querySelectorAll('.nav-button').forEach(el => el.classList.remove('active'));
+      document.getElementById('nav-lessons').classList.add('active');
+    });
+
+    // User menu toggle for logout dropdown
+    function toggleUserMenu() {
+      const dropdown = document.getElementById('userDropdown');
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const userMenu = document.querySelector('.user-menu');
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown && !userMenu.contains(event.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('chordify-logged-in');
+      localStorage.removeItem('chordify-user');
+      localStorage.removeItem('chordify-user-data');
+      localStorage.removeItem('chordify-playlist');
+      window.location.href = 'index.html';
+    }
+
+    // Example lessons data (replace with your real data source)
+    const lessons = [
+      { 
+        id: 1, 
+        title: "Basic Chords", 
+        description: "Learn your first 5 chords", 
+        duration: "6 mins", 
+        level: "Beginner",
+        video: "videos/basic-chords.mp4" // Add a video file path or YouTube embed URL
+      },
+      { 
+        id: 2, 
+        title: "Strumming Patterns", 
+        description: "Master rhythm and timing", 
+        duration: "6 mins", 
+        level: "Beginner",
+        video: "videos/strumming-patterns.mp4"
+      },
+    { 
+        id: 3, 
+        title: "First Song", 
+        description: "Play your first complete song", 
+        duration: "25 min", 
+        level: "Beginner",
+        video: "https://www.youtube.com/embed/Kkz1rujsuFc?si=Z9VJbHXCMGRow6uq"
+      },
+      { 
+        id: 4, 
+        title: "Chord Transitions", 
+        description: "Smooth chord changes", 
+        duration: "30 min", 
+        level: "Beginner",
+        video: "https://www.youtube.com/embed/gjIcz8pG5cA?si=IxfiCxGJdIjizvwb"
+      },
+      // ...add more lessons as needed...
+    ];
+
+    // Get completed lessons from localStorage
+    function getCompletedLessons() {
+      return JSON.parse(localStorage.getItem('chordify-completed-lessons') || '[]');
+    }
+
+    // Save completed lessons to localStorage
+    function setCompletedLessons(completed) {
+      localStorage.setItem('chordify-completed-lessons', JSON.stringify(completed));
+      // Notify user when all lessons are cleared
+      if (Array.isArray(completed) && completed.length === lessons.length) {
+        setTimeout(() => {
+          alert("Congratulations! You have completed all lessons!");
+        }, 300);
+      }
+    }
+
+    // Render lessons with unlock logic
+    function renderLessons() {
+      const container = document.getElementById('lessons-categories');
+      const completed = getCompletedLessons();
+      let unlockedUpTo = completed.length; // Only next lesson is unlocked
+
+      container.innerHTML = lessons.map((lesson, idx) => {
+        const isCompleted = completed.includes(lesson.id);
+        const isUnlocked = idx === 0 || completed.includes(lessons[idx - 1].id);
+        // Video or YouTube embed logic
+        let videoBlock = '';
+        if (isUnlocked && lesson.id === 1) {
+          videoBlock = `
+            <div style="margin:1rem 0;">
+              <iframe id="lesson-video-1" width="100%" height="200" src="https://www.youtube.com/embed/_v87r8fdvZQ?si=zcfdktCnPoc_dQLc&enablejsapi=1" 
+                title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen></iframe>
+            </div>`;
+        } else if (isUnlocked && lesson.id === 2) {
+          videoBlock = `
+            <div style="margin:1rem 0;">
+              <iframe id="lesson-video-2" width="100%" height="200" src="https://www.youtube.com/embed/MRfDhl-utjg?si=KNk1DC1QMczEIwhc&enablejsapi=1" 
+                title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen></iframe>
+            </div>`;
+
+            } else if (isUnlocked && lesson.id === 3) {
+          videoBlock = `
+            <div style="margin:1rem 0;">
+              <iframe id="lesson-video-3" width="100%" height="200" src="https://www.youtube.com/embed/Kkz1rujsuFc?si=Z9VJbHXCMGRow6uq&enablejsapi=3" 
+                title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen></iframe>
+            </div>`;
+
+
+            } else if (isUnlocked && lesson.id === 4) {
+          videoBlock = `
+            <div style="margin:1rem 0;">
+              <iframe id="lesson-video-4" width="100%" height="200" src="https://www.youtube.com/embed/Kkz1rujsuFc?si=Z9VJbHXCMGRow6uq",
+    "https://www.youtube.com/embed/jqs-M67fw7I?si=EL0GAWL60gRQymAw"=4" 
+                title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen></iframe>
+            </div>`;
+
+        } else if (isUnlocked && lesson.video) {
+          videoBlock = `
+            <video id="lesson-video-${lesson.id}" width="100%" height="200" controls style="margin:1rem 0;">
+              <source src="${lesson.video}" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>`;
+        }
+        return `
+          <div class="lesson-card${isUnlocked ? '' : ' locked'}${isCompleted ? ' completed' : ''}">
+            <h3>${lesson.title}</h3>
+            <p>${lesson.description}</p>
+            <div class="lesson-duration">${lesson.duration}</div>
+            ${videoBlock}
+            <button 
+              class="cta-button" 
+              ${isUnlocked ? '' : 'disabled style="opacity:0.5;cursor:not-allowed;"'}
+              onclick="startLesson(${lesson.id})"
+              ${isCompleted ? 'disabled' : ''}
+              style="${isCompleted ? 'background-color: #d2bf55; color: black; cursor: default;' : ''}"
+            >
+              ${isCompleted ? '✔ Completed' : (isUnlocked ? 'Start Lesson' : 'Locked')}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Credit lesson completion when video ends ---
+    function creditLessonCompletion(lessonId, durationMinutes) {
+      let completed = getCompletedLessons();
+      if (!completed.includes(lessonId)) {
+        completed.push(lessonId);
+        setCompletedLessons(completed);
+
+        // Update dashboard stats in localStorage
+        let stats = JSON.parse(localStorage.getItem('chordify-user-stats') || '{"practice_minutes":0,"lessons_completed":0}');
+        stats.practice_minutes = (stats.practice_minutes || 0) + (durationMinutes || 0);
+        stats.lessons_completed = (stats.lessons_completed || 0) + 1;
+        localStorage.setItem('chordify-user-stats', JSON.stringify(stats));
+
+        // Also update dashboard quick stats if on dashboard page
+        // --- NEW: Sync with dashboard.html if open in another tab ---
+        localStorage.setItem('chordify-dashboard-sync', Date.now());
+
+        renderLessons();
+        setTimeout(attachLessonVideoListeners, 500);
+
+        // Congratulate and auto-scroll to next lesson if first lesson
+        if (lessonId === 1) {
+          alert("Congratulations! You've completed your first lesson. Moving on to the next lesson!\n\nThis lesson is now credited to your dashboard.");
+          setTimeout(() => {
+            const nextLesson = document.querySelector('.lesson-card:not(.completed):not(.locked)');
+            if (nextLesson) {
+              nextLesson.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              nextLesson.style.boxShadow = '0 0 0 4px #d2bf55';
+              setTimeout(() => { nextLesson.style.boxShadow = ''; }, 2000);
+            }
+          }, 300);
+        } else {
+          alert("Lesson completed! This lesson is now credited to your dashboard. Next lesson unlocked.");
+        }
+      }
+    }
+
+    // --- Listen for dashboard sync event (for real-time update) ---
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'chordify-dashboard-sync') {
+        // If dashboard is open, update stats
+        if (window.location.pathname.endsWith('dashboard.html')) {
+          // You may want to reload or update stats here
+          location.reload();
+        }
+      }
+    });
+
+    // --- Attach video end listeners after rendering ---
+    function attachLessonVideoListeners() {
+      // For YouTube iframe (lesson 1)
+      const ytIframe1 = document.getElementById('lesson-video-1');
+      if (ytIframe1 && window.YT && window.YT.Player) {
+        new YT.Player('lesson-video-1', {
+          events: {
+            'onStateChange': function(event) {
+              if (event.data === YT.PlayerState.ENDED) {
+                creditLessonCompletion(1, 15); // 15 min for lesson 1
+              }
+            }
+          }
+        });
+      } else if (ytIframe1) {
+        if (!window.onYouTubeIframeAPIReady) {
+          window.onYouTubeIframeAPIReady = function() {
+            new YT.Player('lesson-video-1', {
+              events: {
+                'onStateChange': function(event) {
+                  if (event.data === YT.PlayerState.ENDED) {
+                    creditLessonCompletion(1, 15);
+                  }
+                }
+              }
+            });
+            // Also attach for lesson 2 if present
+            if (document.getElementById('lesson-video-2')) {
+              new YT.Player('lesson-video-2', {
+                events: {
+                  'onStateChange': function(event) {
+                    if (event.data === YT.PlayerState.ENDED) {
+                      creditLessonCompletion(2, 20);
+                    }
+                  }
+                }
+              });
+            }
+          };
+          const tag = document.createElement('script');
+          tag.src = "https://www.youtube.com/iframe_api";
+          document.body.appendChild(tag);
+        }
+      }
+      // For YouTube iframe (lesson 2)
+      const ytIframe2 = document.getElementById('lesson-video-2');
+      if (ytIframe2 && window.YT && window.YT.Player) {
+        new YT.Player('lesson-video-2', {
+          events: {
+            'onStateChange': function(event) {
+              if (event.data === YT.PlayerState.ENDED) {
+                creditLessonCompletion(2, 20); // 20 min for lesson 2
+              }
+            }
+          }
+          
+        });
+      }
+
+      
+
+      // For YouTube iframe (lesson 3)
+      const ytIframe3 = document.getElementById('lesson-video-3');
+      if (ytIframe3 && window.YT && window.YT.Player) {
+        new YT.Player('lesson-video-3', {
+          events: {
+            'onStateChange': function(event) {
+              if (event.data === YT.PlayerState.ENDED) {
+                creditLessonCompletion(3, 25);
+                alert("Congratulations! You have finished the lesson.");
+              }
+            }
+          }
+        });
+      }
+      // For YouTube iframe (lesson 4)
+      const ytIframe4 = document.getElementById('lesson-video-4');
+      if (ytIframe4 && window.YT && window.YT.Player) {
+        new YT.Player('lesson-video-4', {
+          events: {
+            'onStateChange': function(event) {
+              if (event.data === YT.PlayerState.ENDED) {
+                creditLessonCompletion(4, 30);
+                alert("Congratulations! You have finished the lesson.");
+              }
+            }
+          }
+        });
+      }
+      // For HTML5 video lessons
+      lessons.forEach(lesson => {
+        if (lesson.video && lesson.id !== 1 && lesson.id !== 2 && lesson.id !== 3 && lesson.id !== 4) {
+          const vid = document.getElementById(`lesson-video-${lesson.id}`);
+          if (vid) {
+            vid.onended = function() {
+              creditLessonCompletion(lesson.id, parseInt(lesson.duration) || 20);
+              alert("Congratulations! You have finished the lesson.");
+            };
+          }
+        }
+      });
+    }
+
+    // Initial render
+    document.addEventListener('DOMContentLoaded', function() {
+      // ...existing code...
+      renderLessons();
+      setTimeout(attachLessonVideoListeners, 500); // Wait for DOM update
+    });
+
+    // User menu toggle for logout dropdown
+    function toggleUserMenu() {
+      const dropdown = document.getElementById('userDropdown');
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const userMenu = document.querySelector('.user-menu');
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown && !userMenu.contains(event.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('chordify-logged-in');
+      localStorage.removeItem('chordify-user');
+      localStorage.removeItem('chordify-user-data');
+      localStorage.removeItem('chordify-playlist');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

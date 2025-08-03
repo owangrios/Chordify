@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Chordify Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('jimi-hendrix.jpg');">
+    <header class="header">
+      <a href="dashboard.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-button" id="nav-dashboard">Dashboard</a>
+        <a href="songs.html" class="nav-button" id="nav-songs">Songs</a>
+        <a href="lessons.html" class="nav-button" id="nav-lessons">Lessons</a>
+        <a href="chord-chart.html" class="nav-button" id="nav-chords">Chords</a>
+        <a href="playlist.html" class="nav-button" id="nav-playlist">My Playlist</a>
+        <div class="user-menu">
+          <div class="user-avatar" id="user-avatar" onclick="toggleUserMenu()">
+            <i class="fas fa-user"></i>
+            <span id="username"></span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="user-dropdown" id="userDropdown" style="display: none;">
+            <a href="login.html" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <div class="about-container">
+      <div class="about-content">
+        <h1 class="about-title">ABOUT CHORDIFY</h1>
+        <div class="about-text">
+          <p class="intro-text"></p>
+          <h3>What is Chordify?</h3>
+          <ul class="fact-list">
+            <li>Welcome to Chordify, your go-to spot for strumming, singing, and rocking out! Whether you're a beginner picking up your first guitar or a seasoned musician looking for that perfect chord progression, we've got you covered. We post chords for your favorite songs so you can play along anytime, anywhere.</li>
+          </ul>
+          <h3>Who we are?</h3>
+          <ul class="fact-list">
+            <li>At Chordify, we believe music should be fun, accessible, and shared. That’s why we take the guesswork out of playing your favorite tunes—so you can focus on jamming! From pop hits to indie gems, our chord sheets are clear, easy to follow, and always growing.</li>
+          </ul>
+          <h3>Who built Chordify?</h3>
+          <ul class="fact-list">
+            <li>Joshua Rios</li>
+            <li>Andrei Pascua</li>
+            <li>Paul Batac</li>
+          </ul>
+          <h3>Fun Fact</h3>
+          <ul class="fact-list">
+            <li>Chordify started with a simple idea: to help more people play the music they love. No complicated theory, just chords that work. Whether you're playing solo in your room or with friends around a campfire, we’re here to make sure the music never stops.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    // Set nav active and username
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = JSON.parse(localStorage.getItem('chordify-user') || '{}');
+      document.querySelectorAll("#username").forEach(el => { el.textContent = user.username || ""; });
+      // Nav highlighting
+      document.querySelectorAll('.nav-button').forEach(el => el.classList.remove('active'));
+      // Optionally highlight none or add a new nav button for About if you wish
+    });
+
+    // User menu toggle for logout dropdown
+    function toggleUserMenu() {
+      const dropdown = document.getElementById('userDropdown');
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const userMenu = document.querySelector('.user-menu');
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown && !userMenu.contains(event.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('chordify-logged-in');
+      localStorage.removeItem('chordify-user');
+      localStorage.removeItem('chordify-user-data');
+      localStorage.removeItem('chordify-playlist');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

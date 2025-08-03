@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Songs - Chordify</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('guitar.jpg');">
+    <!-- Header for Browsing Users -->
+    <header class="header">
+      <a href="browse.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      <nav class="nav-menu">
+        <a href="browse.html" class="nav-button active">Browse</a>
+        <a href="browse-songs.html" class="nav-button">Songs</a>
+        <a href="browse-lessons.html" class="nav-button">Lessons</a>
+        <a href="chord-chart.html" class="nav-button">Chords</a>
+        <a href="about.html" class="nav-button">About</a>
+        <div class="auth-buttons">
+          <a href="login.html" class="nav-button login-btn">Login</a>
+          <a href="signup.html" class="nav-button signup-btn">Sign Up</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Browse Songs Content -->
+    <div class="browse-songs-container">
+      <!-- Hero Section -->
+      <div class="browse-hero-small">
+        <div class="hero-content">
+          <h1>Discover Amazing Songs</h1>
+          <p>Learn to play thousands of Filipino and international songs with accurate chords</p>
+          <div class="search-bar-hero">
+            <input type="text" placeholder="Search for songs or artists..." class="search-input-hero" id="browse-search">
+            <button class="search-button-hero" onclick="searchBrowseSongs()">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Section -->
+      <div class="filter-section">
+        <div class="filter-container">
+          <h3>Filter Songs</h3>
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label>Genre</label>
+              <select class="filter-select" id="genre-filter" onchange="applyFilters()">
+                <option value="">All Genres</option>
+                <option value="pop">Pop</option>
+                <option value="rock">Rock</option>
+                <option value="ballad">Ballad</option>
+                <option value="indie">Indie</option>
+                <option value="folk">Folk</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Difficulty</label>
+              <select class="filter-select" id="difficulty-filter" onchange="applyFilters()">
+                <option value="">All Levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Artist</label>
+              <select class="filter-select" id="artist-filter" onchange="applyFilters()">
+                <option value="">All Artists</option>
+                <option value="december-avenue">December Avenue</option>
+                <option value="juan-karlos">Juan Karlos</option>
+                <option value="zack-tabudlo">Zack Tabudlo</option>
+                <option value="ben-ben">Ben&Ben</option>
+                <option value="moira">Moira Dela Torre</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Sort By</label>
+              <select class="filter-select" id="sort-filter" onchange="applyFilters()">
+                <option value="popular">Most Popular</option>
+                <option value="newest">Newest</option>
+                <option value="rating">Highest Rated</option>
+                <option value="alphabetical">A-Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Songs Grid -->
+      <div class="content-container">
+        <div class="songs-header">
+          <h2>Popular Filipino Songs</h2>
+          <div class="view-options">
+            <button class="view-btn active" onclick="setView('grid')" data-view="grid">
+              <i class="fas fa-th"></i>
+            </button>
+            <button class="view-btn" onclick="setView('list')" data-view="list">
+              <i class="fas fa-list"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="songs-grid" id="browse-songs-grid">
+          <!-- Songs will be loaded dynamically -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="page-btn" onclick="changePage(-1)">
+            <i class="fas fa-chevron-left"></i> Previous
+          </button>
+          <div class="page-numbers" id="page-numbers">
+            <!-- Page numbers will be generated -->
+          </div>
+          <button class="page-btn" onclick="changePage(1)">
+            Next <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="browse-cta">
+          <div class="cta-content">
+            <h3>Want to save your favorites and track progress?</h3>
+            <p>Create a free account to unlock personalized features</p>
+            <div class="cta-buttons">
+              <a href="signup.html" class="cta-button primary">Sign Up Free</a>
+              <a href="login.html" class="cta-button secondary">Login</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Song Preview Modal -->
+  <div id="song-preview-modal" class="song-preview-modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="preview-song-title">Song Title</h3>
+        <button class="close-modal" onclick="closeSongPreview()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="preview-info">
+          <p><strong>Artist:</strong> <span id="preview-artist">Artist Name</span></p>
+          <p><strong>Difficulty:</strong> <span id="preview-difficulty">Beginner</span></p>
+          <p><strong>Key:</strong> <span id="preview-key">G Major</span></p>
+        </div>
+        <div class="chord-preview-section">
+          <h4>Chord Progression</h4>
+          <div class="chord-progression" id="preview-chords">
+            <!-- Chords will be displayed here -->
+          </div>
+        </div>
+        <div class="preview-actions">
+          <button class="btn-preview-play" onclick="previewPlay()">
+            <i class="fas fa-play"></i> Preview
+          </button>
+          <button class="btn-preview-chords" onclick="viewFullChords()">
+            <i class="fas fa-guitar"></i> View Full Chords
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <p class="signup-prompt">
+          <i class="fas fa-info-circle"></i>
+          Sign up to access full chord sheets and save favorites
+        </p>
+        <div class="modal-cta-buttons">
+          <a href="signup.html" class="btn-modal-signup">Create Account</a>
+          <a href="login.html" class="btn-modal-login">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

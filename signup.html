@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Chordify</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('guitar.jpg');">
+    <!-- Header -->
+    <header class="header">
+      <a href="index.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      
+      <!-- Mobile Navigation Toggle -->
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <!-- Navigation Menu -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-button">Home</a>
+        <a href="browse.html" class="nav-button">Browse</a>
+        <a href="about.html" class="nav-button">About</a>
+        <a href="login.html" class="nav-button">Login</a>
+      </nav>
+    </header>
+
+    <!-- Signup Form -->
+    <div class="form-container">
+      <div class="card">
+        <div class="card-content">
+          <div class="text-center">
+            <h1 class="form-title">Create an account</h1>
+          </div>
+
+          <form id="signupForm" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="First Name" class="form-input" required pattern="[A-Za-z]+">
+              <span class="error">Please enter a valid first name (letters only).</span>
+            </div>
+            <div class="form-group">
+              <label for="middleName">Middle Name (Optional)</label>
+              <input type="text" id="middleName" name="middleName" placeholder="Middle Name" class="form-input" pattern="[A-Za-z]*">
+              <span class="error">Please enter a valid middle name (letters only, or leave blank).</span>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Last Name" class="form-input" required pattern="[A-Za-z]+">
+              <span class="error">Please enter a valid last name (letters only).</span>
+            </div>
+            <div class="form-group">
+              <label for="suffix">Suffix (Optional)</label>
+              <select id="suffix" name="suffix" class="form-input">
+                <option value="">None</option>
+                <option value="Jr">Jr</option>
+                <option value="Sr">Sr</option>
+                <option value="II">II</option>
+                <option value="III">III</option>
+                <option value="IV">IV</option>
+                <option value="V">V</option>
+                <option value="...">...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input type="text" id="username" name="username" placeholder="Username" class="form-input" required>
+              <span class="error">Please enter a valid username.</span>
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" placeholder="Password" class="form-input" required>
+              <span class="error password-error">Password must be at least 6 characters long.</span>
+              <button type="button" class="password-toggle" onclick="togglePassword('password', event)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" class="form-input" required>
+              <span class="error confirm-error">Passwords do not match.</span>
+              <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', event)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+
+            <div class="terms-privacy">
+              <label class="checkbox-container">
+                <input type="checkbox" id="terms-checkbox" name="acceptTerms" required>
+                <span class="checkmark"></span>
+                <span class="checkbox-text">
+                  I agree to the <a href="terms-privacy.html" class="terms-link">Terms of Service</a> 
+                  and <a href="privacy-policy.html" class="privacy-link">Privacy Policy</a>
+                </span>
+              </label>
+            </div>
+
+            <div class="privacy-notice">
+              <p class="privacy-text">
+                <i class="fas fa-shield-alt"></i>
+                We use industry-standard encryption to protect your personal information.
+              </p>
+            </div>
+
+            <button type="submit" class="submit-button" id="signup-submit">
+              <i class="fas fa-user-plus"></i>
+              Create Account
+            </button>
+          </form>
+
+          <div class="form-footer">
+            <span class="text-muted">Already have an account? </span>
+            <a href="login.html" class="accent-link">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Password toggle functionality
+    function togglePassword(fieldId, e) {
+      const field = document.getElementById(fieldId);
+      const button = e.currentTarget;
+      const icon = button.querySelector('i');
+      
+      if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        field.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    // Wait for DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      // Form submission handling
+      const signupForm = document.getElementById('signupForm');
+      if (signupForm) {
+        signupForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          
+          const formData = new FormData(this);
+          const password = formData.get('password');
+          const confirmPassword = formData.get('confirmPassword');
+          
+          // Validate passwords match
+          if (password !== confirmPassword) {
+            alert('Passwords do not match!');
+            return;
+          }
+          
+          // Validate password length
+          if (password.length < 6) {
+            alert('Password must be at least 6 characters long!');
+            return;
+          }
+          
+          // Validate terms acceptance
+          if (!document.getElementById('terms-checkbox').checked) {
+            alert('Please accept the Terms of Service and Privacy Policy');
+            return;
+          }
+          
+          const submitButton = document.getElementById('signup-submit');
+          const originalText = submitButton.innerHTML;
+          
+          try {
+            // Show loading state
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            submitButton.disabled = true;
+            
+            // Prepare data for database
+            const firstName = formData.get('firstName');
+            const middleName = formData.get('middleName');
+            const lastName = formData.get('lastName');
+            const suffix = formData.get('suffix');
+            
+            // Construct full name
+            let fullName = firstName;
+            if (middleName) fullName += ' ' + middleName;
+            fullName += ' ' + lastName;
+            if (suffix) fullName += ' ' + suffix;
+            
+            const userData = {
+              name: fullName,
+              username: formData.get('username'),
+              password: password
+            };
+            
+            const response = await fetch('api/auth/signup.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(userData)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+              // Automatically log the user in after successful signup
+              const user = {
+                id: result.user.id,
+                username: result.user.username,
+                name: result.user.name,
+                role: result.user.role || 'user',
+                loginTimestamp: new Date().toISOString()
+              };
+              
+              // Set login state
+              localStorage.setItem('chordify-logged-in', 'true');
+              localStorage.setItem('chordify-user', JSON.stringify(user));
+              
+              // Show success message briefly
+              alert('Account created successfully! Welcome to Chordify!');
+              
+              // Redirect to dashboard
+              window.location.href = 'dashboard.html';
+            } else {
+              alert(result.message || 'Registration failed. Please try again.');
+            }
+          } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+          } finally {
+            // Restore button state
+            submitButton.innerHTML = originalText;
+            submitButton.disabled = false;
+          }
+        });
+      }
+
+      // Terms checkbox handling
+      const termsCheckbox = document.getElementById('terms-checkbox');
+      if (termsCheckbox) {
+        termsCheckbox.addEventListener('change', function() {
+          const submitButton = document.getElementById('signup-submit');
+          submitButton.disabled = !this.checked;
+          
+          if (this.checked) {
+            submitButton.style.opacity = '1';
+            submitButton.style.cursor = 'pointer';
+          } else {
+            submitButton.style.opacity = '0.6';
+            submitButton.style.cursor = 'not-allowed';
+          }
+        });
+        
+        // Initialize submit button state
+        const submitButton = document.getElementById('signup-submit');
+        submitButton.disabled = true;
+        submitButton.style.opacity = '0.6';
+        submitButton.style.cursor = 'not-allowed';
+      }
+
+      // Mobile Navigation Toggle
+      const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+      const navMenu = document.getElementById('nav-menu');
+      
+      if (mobileNavToggle && navMenu) {
+        mobileNavToggle.addEventListener('click', function() {
+          navMenu.classList.toggle('show');
+          
+          // Change icon based on menu state
+          const icon = mobileNavToggle.querySelector('i');
+          if (navMenu.classList.contains('show')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+          } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+          if (!mobileNavToggle.contains(event.target) && !navMenu.contains(event.target)) {
+            navMenu.classList.remove('show');
+            const icon = mobileNavToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+        
+        // Close menu when window is resized to desktop
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            navMenu.classList.remove('show');
+            const icon = mobileNavToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

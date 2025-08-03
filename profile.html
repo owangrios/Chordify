@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Chordify</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="page-container" style="background-image: url('jimi-hendrix.jpg');">
+    <!-- Header for Logged In Users -->
+    <header class="header">
+      <a href="dashboard.html">
+        <h1 class="logo">CHORDIFY</h1>
+      </a>
+      
+      <!-- Mobile Navigation Toggle -->
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <!-- Navigation Menu -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="dashboard.html" class="nav-button">Dashboard</a>
+        <a href="songs.html" class="nav-button">Songs</a>
+        <a href="lessons.html" class="nav-button">Lessons</a>
+        <a href="chord-chart.html" class="nav-button">Chords</a>
+        <a href="playlist.html" class="nav-button">My Playlist</a>
+        <div class="user-menu">
+          <div class="user-avatar" id="user-avatar" onclick="toggleUserMenu()">
+            <i class="fas fa-user"></i>
+            <span id="username"></span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="user-dropdown" id="userDropdown" style="display: none;">
+            <a href="profile.html"><i class="fas fa-user-edit"></i> Profile</a>
+            <a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Profile Content -->
+    <div class="content-container">
+      <div class="content-header">
+        <h1>My Profile</h1>
+        <p>Manage your account settings and preferences</p>
+      </div>
+
+      <div class="profile-container">
+        <!-- Profile Information -->
+        <div class="profile-section">
+          <h2><i class="fas fa-user"></i> Personal Information</h2>
+          <form id="profileForm" class="profile-form">
+            <div class="form-group">
+              <label for="profileName">Full Name</label>
+              <input type="text" id="profileName" name="name" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="profileUsername">Username</label>
+              <input type="text" id="profileUsername" name="username" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="profileEmail">Email</label>
+              <input type="email" id="profileEmail" name="email" class="form-input" readonly>
+              <small>Email cannot be changed</small>
+            </div>
+            
+            <button type="submit" class="submit-button">
+              <i class="fas fa-save"></i> Update Profile
+            </button>
+          </form>
+        </div>
+
+        <!-- Change Password -->
+        <div class="profile-section">
+          <h2><i class="fas fa-lock"></i> Change Password</h2>
+          <form id="passwordForm" class="profile-form">
+            <div class="form-group">
+              <label for="currentPassword">Current Password</label>
+              <input type="password" id="currentPassword" name="current_password" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="newPassword">New Password</label>
+              <input type="password" id="newPassword" name="password" class="form-input" required>
+              <small>Password must be at least 6 characters long</small>
+            </div>
+            
+            <div class="form-group">
+              <label for="confirmPassword">Confirm New Password</label>
+              <input type="password" id="confirmPassword" name="confirm_password" class="form-input" required>
+            </div>
+            
+            <button type="submit" class="submit-button">
+              <i class="fas fa-key"></i> Change Password
+            </button>
+          </form>
+        </div>
+
+        <!-- Account Statistics -->
+        <div class="profile-section">
+          <h2><i class="fas fa-chart-bar"></i> Account Statistics</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <i class="fas fa-music"></i>
+              <div class="stat-info">
+                <h3 id="playlistCount">0</h3>
+                <p>Playlists</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-heart"></i>
+              <div class="stat-info">
+                <h3 id="favoritesCount">0</h3>
+                <p>Favorites</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-graduation-cap"></i>
+              <div class="stat-info">
+                <h3 id="completedCount">0</h3>
+                <p>Lessons Completed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const isLoggedIn = localStorage.getItem('chordify-logged-in') === 'true';
+      if (!isLoggedIn) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const user = JSON.parse(localStorage.getItem('chordify-user') || '{}');
+      loadUserProfile(user);
+      setupUserMenu(user);
+    });
+
+    // Load user profile
+    async function loadUserProfile(user) {
+      try {
+        const response = await fetch('api/user/profile.php', {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ user_id: user.id })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          const profile = result.data;
+          
+          // Fill form fields
+          document.getElementById('profileName').value = profile.name || '';
+          document.getElementById('profileUsername').value = profile.username || '';
+          document.getElementById('profileEmail').value = profile.email || '';
+          
+          // Update stats
+          document.getElementById('playlistCount').textContent = profile.stats.playlist_count || 0;
+          document.getElementById('favoritesCount').textContent = profile.stats.favorites_count || 0;
+          document.getElementById('completedCount').textContent = profile.stats.completed_count || 0;
+        } else {
+          showNotification(result.message || 'Failed to load profile', 'error');
+        }
+      } catch (error) {
+        console.error('Error loading profile:', error);
+        showNotification('Failed to load profile', 'error');
+      }
+    }
+
+    // Setup user menu
+    function setupUserMenu(user) {
+      const usernameElement = document.getElementById('username');
+      if (usernameElement) {
+        usernameElement.textContent = user.username || user.name || 'User';
+      }
+    }
+
+    // Profile form submission
+    document.getElementById('profileForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const user = JSON.parse(localStorage.getItem('chordify-user') || '{}');
+      const formData = new FormData(this);
+      
+      const updateData = {
+        user_id: user.id,
+        name: formData.get('name'),
+        username: formData.get('username')
+      };
+      
+      try {
+        const response = await fetch('api/user/profile.php', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(updateData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          showNotification('Profile updated successfully!', 'success');
+          
+          // Update localStorage user data
+          const updatedUser = { ...user, name: updateData.name, username: updateData.username };
+          localStorage.setItem('chordify-user', JSON.stringify(updatedUser));
+        } else {
+          showNotification(result.message || 'Failed to update profile', 'error');
+        }
+      } catch (error) {
+        console.error('Error updating profile:', error);
+        showNotification('Failed to update profile', 'error');
+      }
+    });
+
+    // Password form submission
+    document.getElementById('passwordForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const user = JSON.parse(localStorage.getItem('chordify-user') || '{}');
+      const formData = new FormData(this);
+      
+      const newPassword = formData.get('password');
+      const confirmPassword = formData.get('confirm_password');
+      
+      if (newPassword !== confirmPassword) {
+        showNotification('New passwords do not match', 'error');
+        return;
+      }
+      
+      if (newPassword.length < 6) {
+        showNotification('Password must be at least 6 characters long', 'error');
+        return;
+      }
+      
+      const updateData = {
+        user_id: user.id,
+        current_password: formData.get('current_password'),
+        password: newPassword
+      };
+      
+      try {
+        const response = await fetch('api/user/profile.php', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(updateData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          showNotification('Password changed successfully!', 'success');
+          this.reset();
+        } else {
+          showNotification(result.message || 'Failed to change password', 'error');
+        }
+      } catch (error) {
+        console.error('Error changing password:', error);
+        showNotification('Failed to change password', 'error');
+      }
+    });
+
+    // User menu toggle
+    function toggleUserMenu() {
+      const dropdown = document.getElementById('userDropdown');
+      dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Logout functionality
+    document.getElementById('logout-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      localStorage.removeItem('chordify-logged-in');
+      localStorage.removeItem('chordify-user');
+      window.location.href = 'index.html';
+    });
+
+    // Notification function
+    function showNotification(message, type = 'success') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.textContent = message;
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: ${type === 'error' ? '#e74c3c' : '#27ae60'};
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 0.5rem;
+        font-weight: bold;
+        z-index: 1000;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+        word-wrap: break-word;
+      `;
+
+      document.body.appendChild(notification);
+
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.remove();
+        }
+      }, 4000);
+    }
+
+    // Mobile Navigation Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+      const navMenu = document.getElementById('nav-menu');
+      
+      if (mobileNavToggle && navMenu) {
+        mobileNavToggle.addEventListener('click', function() {
+          navMenu.classList.toggle('show');
+          
+          // Change icon based on menu state
+          const icon = mobileNavToggle.querySelector('i');
+          if (navMenu.classList.contains('show')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+          } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+          if (!mobileNavToggle.contains(event.target) && !navMenu.contains(event.target)) {
+            navMenu.classList.remove('show');
+            const icon = mobileNavToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+        
+        // Close menu when window is resized to desktop
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            navMenu.classList.remove('show');
+            const icon = mobileNavToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html> 
